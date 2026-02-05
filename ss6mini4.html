@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library</title>
+  </head>
+
+  <body>
+    <script>
+      const USERNAME = "admin";
+      const PASSWORD = "12345";
+
+      let loggedIn = false;
+      let books = ["Toán", "Văn", "Anh"];
+
+      function login() {
+        let fail = 0;
+
+        while (fail < 3) {
+          let u = prompt("Tên đăng nhập:");
+          let p = prompt("Mật khẩu:");
+
+          if (u === USERNAME && p === PASSWORD) {
+            loggedIn = true;
+            alert("Đăng nhập thành công!");
+            return;
+          }
+
+          fail++;
+          alert(`Sai thông tin! Còn ${3 - fail} lần.`);
+        }
+
+        alert("Tài khoản bị khóa!");
+      }
+
+      function requireLogin() {
+        if (!loggedIn) {
+          alert("Vui lòng đăng nhập trước!");
+          return false;
+        }
+        return true;
+      }
+
+      function showMenu() {
+        let choice;
+        do {
+          choice = Number(
+            prompt(
+              `--- MENU HỆ THỐNG ---
+1. Đăng nhập
+2. Thêm sách
+3. Hiển thị sách
+4. Tìm sách
+5. Sửa tên sách
+6. Đảo kệ sách
+7. Thoát`
+            )
+          );
+
+          switch (choice) {
+            case 1:
+              login();
+              break;
+
+            case 2:
+              if (!requireLogin()) break;
+              let input = prompt("Nhập sách (cách nhau bởi dấu phẩy):");
+              if (input) {
+                let list = input.split(",").map(b => b.trim());
+                books = books.concat(list);
+                alert("Đã thêm sách.");
+              }
+              break;
+
+            case 3:
+              if (!requireLogin()) break;
+              console.clear();
+              books.forEach((b, i) => {
+                console.log(`${i + 1}. ${b}`);
+              });
+              alert("Xem console (F12).");
+              break;
+
+            case 4:
+              if (!requireLogin()) break;
+              let find = prompt("Nhập tên sách:");
+              let idx = books.indexOf(find);
+              alert(idx !== -1 ? `Tìm thấy tại index ${idx}` : "Không tìm thấy");
+              break;
+
+            case 5:
+              if (!requireLogin()) break;
+              let oldName = prompt("Tên sách cần sửa:");
+              let i = books.indexOf(oldName);
+              if (i !== -1) {
+                let newName = prompt("Tên mới:");
+                books[i] = newName;
+                alert("Đã cập nhật.");
+              } else {
+                alert("Không tồn tại.");
+              }
+              break;
+
+            case 6:
+              if (!requireLogin()) break;
+              books.reverse();
+              alert("Đã đảo kệ sách.");
+              break;
+
+            case 7:
+              alert("Hẹn gặp lại!");
+              break;
+
+            default:
+              alert("Chọn sai!");
+          }
+        } while (choice !== 7);
+      }
+
+      showMenu();
+    </script>
+  </body>
+</html>
